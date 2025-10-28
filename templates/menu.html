@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block class %} class="sub_page" {% endblock class%}
+{% block menustatus %}active{% endblock menustatus %}
+{% block mainblock %}
+{% load static %} <!-- Load static files -->
+
+<!-- food section -->
+<section class="food_section layout_padding">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="heading_container heading_center">
+      <h2>Our Menu</h2>
+    </div>
+
+    <!-- Category Filter Menu -->
+    <ul class="filters_menu">
+      <li class="active" data-filter="*">All</li>
+      {% for category in categories %}
+      <li data-filter=".{{ category.Category_name|slugify }}">
+        {{ category.Category_name }}
+      </li>
+      {% endfor %}
+    </ul>
+
+    <!-- Food Grid -->
+    <div class="filters-content">
+      <div class="row grid">
+        {% for item in items %}
+        <div class="col-sm-6 col-lg-4 all {{ item.category.Category_name|slugify }}">
+          <div class="box">
+            <div class="img-box">
+              <img src="/media/{{ item.image }}" alt="{{ item.item_name }}" />
+            </div>
+            <div class="detail-box">
+              <h5>{{ item.item_name }}</h5>
+              <p>{{ item.description }}</p>
+              <div class="options">
+                <h6>&#8377;{{ item.price }}</h6>
+                <a href="{% url 'addtocart' item.id %}">🛒</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- end food section -->
+{% endblock mainblock %}

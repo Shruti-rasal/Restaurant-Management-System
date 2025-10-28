@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+{% block class %} class="sub_page" {% endblock class %}
+{% block mainblock %}
+
+<section class="dashboard_section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-md-10">
+                <div class="card shadow p-4 rounded-4">
+
+                    <!-- Header -->
+                    <div class="mb-4 p-3 rounded-4 shadow-sm"
+                        style="background-color: #fff3f3; border-left: 6px solid #dc3545;">
+                        <h4 class="text-danger mb-1">💳 Payment Summary</h4>
+                        <p class="text-muted mb-0">Review your order and choose a payment method to complete your
+                            purchase.</p>
+                    </div>
+
+                    <!-- Order Table -->
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Quantity</th>
+                                    <th>Total Price (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cart in cart_items %}
+                                <tr>
+                                    <td>{{ cart.item.item_name }}</td>
+                                    <td>{{ cart.quantity }}</td>
+                                    <td>₹{{ cart.total_price }}</td>
+                                </tr>
+                                {% endfor %}
+                                <tr class="table-danger">
+                                    <td colspan="2" class="text-end fw-bold">Final Total</td>
+                                    <td class="fw-bold text-danger">₹{{ total }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Payment Option -->
+                    <div class="p-3 rounded-4" style="background-color: #f8f9fa;">
+                        <h5 class="mb-3 text-danger">Select Payment Method</h5>
+                        <form method="POST" action="{% url 'confirm_payment' %}">
+                            {% csrf_token %}
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="radio" name="payment_method"
+                                    value="Cash on Delivery" checked>
+                                <label class="form-check-label">💵 Cash on Delivery</label>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mt-4">
+                                <a href="{% url 'customer_dashboard' %}" class="btn btn-outline-secondary rounded-pill">
+                                    ← Back to Cart
+                                </a>
+                                <button type="submit" class="btn btn-danger rounded-pill px-4">
+                                    Confirm Order
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    .table th,
+    .table td {
+        vertical-align: middle;
+    }
+
+    .table th {
+        background-color: #fff8f8;
+    }
+
+    .table-danger td {
+        background-color: #ffecec !important;
+    }
+
+    .card {
+        border: none;
+    }
+
+    .btn-danger {
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-danger:hover {
+        transform: scale(1.05);
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block mainblock %}
+<div class="container py-5">
+    <h2 class="mb-4">Your Cart</h2>
+    {% if cart_items %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.item.item_name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.total_price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h4>Total: ₹{{ total }}</h4>
+    <a href="{% url 'place_order' %}" class="btn btn-danger btn-lg rounded-pill">Place Order (Cash on Delivery)</a>
+    {% else %}
+    <p class="text-muted">Your cart is empty.</p>
+    {% endif %}
+</div>
+{% endblock %}

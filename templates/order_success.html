@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block class %} class="sub_page" {% endblock class %}
+
+{% block mainblock %}
+<section class="dashboard_section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-md-10">
+                <div class="card shadow p-4 rounded-4">
+
+                    <!-- Header -->
+                    <div class="mb-4 p-3 rounded-4 shadow-sm"
+                        style="background-color: #fff3f3; border-left: 6px solid #28a745;">
+                        <h4 class="text-success mb-1">✅ Payment Successful</h4>
+                        <p class="text-muted mb-0">Your order has been placed successfully. Here are the details:</p>
+                    </div>
+
+                    <!-- Payment Summary -->
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered align-middle">
+                            <tbody>
+                                <tr class="table-success">
+                                    <td colspan="2" class="text-end fw-bold">Final Total</td>
+                                    <td colspan="2" class="fw-bold text-success">₹{{ total_amount }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Payment Mode -->
+                    <div class="p-3 rounded-4" style="background-color: #f8f9fa;">
+                        <a href="{% url 'customer_dashboard' %}" class="btn btn-primary rounded-pill mt-3">
+                            Back to Dashboard
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    .card {
+        border: none;
+    }
+
+    .btn-primary {
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-primary:hover {
+        transform: scale(1.05);
+    }
+
+    .table th,
+    .table td {
+        vertical-align: middle;
+    }
+
+    .table-success td {
+        background-color: #d4edda !important;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% load static %}
+{% block class %} class="sub_page" {% endblock class %}
+{% block mainblock %}
+
+<section class="dashboard_section py-5">
+    <div class="container">
+        <div class="row">
+
+            <!-- Sidebar -->
+            <div class="col-md-3 mb-4">
+                <div class="list-group shadow-sm">
+                    <a href="#" class="list-group-item list-group-item-action active" data-target="orders-section">🛍️
+                        Orders</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-target="cart-section">🛒 Cart</a>
+
+                    <a href="#" class="list-group-item list-group-item-action" data-target="bookings-section">📅
+                        Bookings</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-target="profile-section">👤
+                        Profile</a>
+                    <a href="#" class="list-group-item list-group-item-action" data-target="password-section">🔑 Change
+                        Password</a>
+                </div>
+            </div>
+            <!-- Attractive Greeting -->
+            <div class="mb-4 p-4 rounded-4 shadow-sm"
+                style="background-color: #ffffff; border-left: 6px solid #dc3545;">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="user-avatar me-3"
+                        style="width:60px; height:60px; border-radius:50%; background-color:#f0f0f0; display:flex; align-items:center; justify-content:center; font-size:24px; color:#dc3545;">
+                        {{ request.user.first_name|slice:":1" }}
+                    </div>
+                    <div>
+                        <h4 class="text-dark mb-1">Hello, {{ request.user.first_name }}!</h4>
+                        <p class="text-muted mb-0">Welcome back to your dashboard. Here’s your profile info:</p>
+                    </div>
+                </div>
+
+                <div class="row text-center text-md-start mt-3">
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 rounded shadow-sm" style="background-color:#f8f9fa;">
+                            <i class="fa fa-user text-danger mb-1" style="font-size:18px;"></i>
+                            <p class="mb-0"><strong>Full Name</strong></p>
+                            <p class="text-muted">{{ request.user.first_name }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 rounded shadow-sm" style="background-color:#f8f9fa;">
+                            <i class="fa fa-envelope text-danger mb-1" style="font-size:18px;"></i>
+                            <p class="mb-0"><strong>Email</strong></p>
+                            <p class="text-muted">{{ request.user.username }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 rounded shadow-sm" style="background-color:#f8f9fa;">
+                            <i class="fa fa-phone text-danger mb-1" style="font-size:18px;"></i>
+                            <p class="mb-0"><strong>Mobile</strong></p>
+                            <p class="text-muted">{{ request.user.profile.mobile_number }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 rounded shadow-sm" style="background-color:#f8f9fa;">
+                            <i class="fa fa-map-marker text-danger mb-1" style="font-size:18px;"></i>
+                            <p class="mb-0"><strong>Address</strong></p>
+                            <p class="text-muted">{{ request.user.profile.address }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Main Content -->
+            <div class="col-md-9">
+                <div class="card shadow p-4 rounded-4">
+
+                    <!-- Orders Section -->
+                    <div id="orders-section" class="dashboard-content active">
+                        <h3 class="mb-4 text-danger">Your Orders</h3>
+                        {% if orders %}
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Quantity</th>
+                                        <th>Total Price</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for order in orders %}
+                                    <tr>
+                                        <td>{{ order.item_name }}</td>
+                                        <td>{{ order.quantity }}</td>
+                                        <td>₹{{ order.price }}</td>
+                                        <td>{{ order.status }}</td>
+                                        <td>{{ order.order_date|date:"d M Y H:i A" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="text-muted">No orders yet.</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Bookings Section -->
+                    <div id="bookings-section" class="dashboard-content" style="display: none;">
+                        <h3 class="mb-4 text-danger">Your Table Bookings</h3>
+                        {% if bookings %}
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Date</th>
+                                    <th>Persons</th>
+                                    <th>Phone</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for b in bookings %}
+                                <tr>
+                                    <td>{{ b.user_name }}</td>
+                                    <td>{{ b.booking_date }}</td>
+                                    <td>{{ b.total_person }}</td>
+                                    <td>{{ b.phone_number }}</td>
+                                    <td>
+                                        <a href="{% url 'cancel_booking' b.id %}"
+                                            class="btn btn-sm btn-outline-danger">Cancel</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% else %}
+                        <p class="text-muted">No table bookings yet.</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Profile Section -->
+                    <div id="profile-section" class="dashboard-content" style="display: none;">
+                        <h3 class="mb-4 text-danger">Edit Profile</h3>
+                        <form method="POST" action="{% url 'edit_profile' %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" name="fullname"
+                                    value="{{ profile.first_name }}">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" name="email" value="{{ profile.username }}">
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-danger rounded-pill">Update Profile</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Password Section -->
+                    <div id="password-section" class="dashboard-content" style="display: none;">
+                        <h3 class="mb-4 text-danger">Change Password</h3>
+                        <form method="POST" action="{% url 'change_password' %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label">Old Password</label>
+                                <input type="password" class="form-control" name="old_password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">New Password</label>
+                                <input type="password" class="form-control" name="new_password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" name="confirm_password" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-danger rounded-pill">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- Cart Section -->
+                    <div id="cart-section" class="dashboard-content" style="display: none;">
+                        <h3 class="mb-4 text-danger">Your Cart</h3>
+
+                        {% if cart_items %}
+                        <div class="row g-3">
+                            {% for cart in cart_items %}
+                            <div class="col-md-6">
+                                <div class="card shadow-sm p-3 d-flex flex-row align-items-center">
+                                    <img src="/media/{{ cart.item.image }}" alt="{{ cart.item.item_name }}"
+                                        class="img-fluid"
+                                        style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                                    <div class="ms-3 flex-grow-1">
+                                        <h5 class="mb-1">{{ cart.item.item_name }}</h5>
+                                        <div class="d-flex align-items-center mb-1">
+                                            <a href="{% url 'decrease_cart_item' cart.id %}"
+                                                class="btn btn-sm btn-outline-secondary me-2">-</a>
+                                            <span class="mx-2">{{ cart.quantity }}</span>
+                                            <a href="{% url 'increase_cart_item' cart.id %}"
+                                                class="btn btn-sm btn-outline-secondary ms-2">+</a>
+                                        </div>
+                                        <p class="mb-0"><strong>Price:</strong> ₹{{ cart.total_price }}</p>
+                                    </div>
+                                    <div>
+                                        <a href="{% url 'remove_cart_item' cart.id %}"
+                                            class="btn btn-outline-danger btn-sm">Remove</a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Cart Summary -->
+                        <div class="mt-4 p-3 shadow-sm rounded-4 d-flex justify-content-between align-items-center"
+                            style="background-color: #f8f9fa;">
+                            <h5 class="mb-0">Total: ₹{{ total }}</h5>
+                            <a href="{% url 'payment_page' %}" class="btn btn-danger btn-lg rounded-pill">Order Now</a>
+
+                        </div>
+
+                        {% else %}
+                        <p class="text-muted">Your cart is empty.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Dashboard JS -->
+<script>
+    document.querySelectorAll('.list-group-item-action').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            // Remove active state from all buttons
+            document.querySelectorAll('.list-group-item-action').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            // Hide all content sections
+            document.querySelectorAll('.dashboard-content').forEach(section => section.style.display = 'none');
+
+            // Show the targeted section
+            const target = this.getAttribute('data-target');
+            if (target) document.getElementById(target).style.display = 'block';
+        });
+    });
+</script>
+
+<style>
+    .list-group-item-action {
+        font-weight: 500;
+        border-radius: 10px;
+        margin-bottom: 6px;
+        transition: all 0.3s;
+    }
+
+    .list-group-item-action.active {
+        background-color: #dc3545;
+        color: #fff !important;
+    }
+
+    .dashboard-content {
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+{% endblock mainblock %}

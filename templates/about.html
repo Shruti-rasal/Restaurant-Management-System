@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block class %}
+class="sub_page"
+    
+{% endblock class %}
+{% block aboutstatus %}active{% endblock aboutstatus %}
+
+{% block mainblock %}
+      <!-- about section -->
+
+  <section class="about_section layout_padding">
+    <div class="container  ">
+
+      <div class="row">
+        <div class="col-md-6 ">
+          <div class="img-box">
+            <img src=" {% static 'images/about-img.png' %} " alt="">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="detail-box">
+            <div class="heading_container">
+              <h2>
+                We Are Flavor
+              </h2>
+            </div>
+            <p>
+            Welcome to The Melt Spot — where flavor meets passion and every bite tells a story.
+
+            Nestled in the heart of Pune, 
+            we’re more than just a restaurant. 
+            We’re a cozy corner for food lovers, a haven for comfort food, 
+            and a celebration of bold, irresistible flavors.
+            <br><br>Whether you're craving a cheesy slice of pizza, a hearty bowl of pasta, 
+            or a juicy, stacked burger, we’ve got something that hits the spot.
+            <br><br>
+            Born from a love for good food and great company, The melt spot was founded with a simple mission: 
+            To serve delicious, handcrafted meals that bring people together. 
+            Our chefs blend classic recipes with a modern twist, using fresh ingredients and a whole lot of heart.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- end about section -->
+{% endblock mainblock %}
